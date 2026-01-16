@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Birthday QR 🎁</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .qrBox{
+      margin-top:18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+    .qrCanvasWrap{
+      background:#fff;
+      padding:14px;
+      border-radius:18px;
+    }
+    .urlBox{
+      width:100%;
+      border:1px solid var(--border);
+      background:var(--ghost);
+      border-radius:16px;
+      padding:12px;
+      font-size:12px;
+      word-break:break-all;
+      color:rgba(229,231,235,.9);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="badge">📱 Scan to open wish</div>
+      <h1 class="title">QR Code</h1>
+      <p class="message">Scan this QR to open the birthday wish page.</p>
+
+      <div class="qrBox">
+        <div class="qrCanvasWrap">
+          <div id="qrcode"></div>
+        </div>
+
+        <div class="urlBox" id="urlBox">Loading...</div>
+
+        <div class="actions" style="margin-top:0;">
+          <button class="btn ghost" id="copyBtn">Copy link</button>
+          <a class="btn primary" id="openBtn" href="index.html">Open</a>
+        </div>
+
+        <a class="link" id="backLink" href="index.html">Back</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- QR library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    const params = location.search || "";
+
+    // This QR should open index.html with same params
+    const url = location.origin + location.pathname.replace("qr.html", "index.html") + params;
+
+    document.getElementById("urlBox").textContent = url;
+    document.getElementById("openBtn").href = "index.html" + params;
+    document.getElementById("backLink").href = "index.html" + params;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: url,
+      width: 240,
+      height: 240,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        alert("Copied!");
+      } catch {
+        prompt("Copy this link:", url);
+      }
+    });
+  </script>
+</body>
+</html>

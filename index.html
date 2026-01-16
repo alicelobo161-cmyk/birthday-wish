@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday 🎉</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <main class="page">
+    <section class="card">
+      <div class="badge">🎂 Birthday Surprise</div>
+
+      <h1 class="title">
+        Happy Birthday, <span id="toName" class="highlight">Friend</span>! 🎉
+      </h1>
+
+      <p id="message" class="message">
+        Wishing you a day filled with smiles, surprises, and all your favorite things. ✨
+      </p>
+
+      <p class="from">
+        — <span id="fromName">Someone who cares ❤️</span>
+      </p>
+
+      <div class="actions">
+        <button id="confettiBtn" class="btn primary">Tap for Confetti 🎊</button>
+        <button id="shareBtn" class="btn ghost">Share link 🔗</button>
+      </div>
+
+      <a id="qrLink" class="link" href="qr.html">Open QR code</a>
+
+      <p class="hint">Tip: Add details using URL like <b>?name=Rahul&msg=Have%20a%20great%20year&from=Chat</b></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
